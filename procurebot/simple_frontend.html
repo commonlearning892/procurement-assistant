@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProcureBot - AI Procurement Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: #f8fafc;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+        
+        .subtitle {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-email {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        .sign-out {
+            background: none;
+            border: 1px solid #d1d5db;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            color: #6b7280;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        
+        .sign-out:hover {
+            background-color: #f9fafb;
+        }
+        
+        .main-container {
+            flex: 1;
+            display: flex;
+            padding: 1.5rem;
+            gap: 1.5rem;
+        }
+        
+        .chat-container {
+            flex: 1;
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .message {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            max-width: 80%;
+            white-space: pre-wrap;
+        }
+        
+        .message.user {
+            background-color: #3b82f6;
+            color: white;
+            align-self: flex-end;
+        }
+        
+        .message.ai {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            align-self: flex-start;
+        }
+        
+        .message.system {
+            background-color: #fef3c7;
+            color: #92400e;
+            align-self: center;
+            font-size: 0.875rem;
+        }
+        
+        .input-container {
+            padding: 1rem;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .input-container input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+        
+        .input-container input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .send-button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        
+        .send-button:hover {
+            background-color: #2563eb;
+        }
+        
+        .send-button:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        .sidebar {
+            width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .sidebar-card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+        }
+        
+        .sidebar-card h3 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+        }
+        
+        .supplier-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            font-size: 0.875rem;
+        }
+        
+        .status-indicator {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        
+        .status-connected {
+            background-color: #10b981;
+        }
+        
+        .status-disconnected {
+            background-color: #ef4444;
+        }
+        
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8fafc;
+        }
+        
+        .auth-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 28rem;
+        }
+        
+        .auth-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .auth-title h1 {
+            font-size: 2rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .auth-title p {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .auth-form label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .auth-form input {
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+        
+        .auth-form input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .auth-button {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .auth-button:hover {
+            background-color: #2563eb;
+        }
+        
+        .demo-credentials {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: #f3f4f6;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+        }
+        
+        .demo-credentials strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Screen -->
+    <div id="auth-screen" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-title">
+                <h1>ProcureBot</h1>
+                <p>AI-Powered Procurement Assistant</p>
+            </div>
+            
+            <form id="auth-form" class="auth-form">
+                <div>
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="Enter your email">
+                </div>
+                
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter your password">
+                </div>
+                
+                <div>
+                    <label for="companyCode">Company/Tenant Code</label>
+                    <input type="text" id="companyCode" required placeholder="e.g., ACME, XYZ123">
+                    <p style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">
+                        Your company identifier for data isolation
+                    </p>
+                </div>
+                
+                <button type="submit" class="auth-button">Sign in</button>
+            </form>
+            
+            <div class="demo-credentials">
+                <strong>Demo Credentials:</strong>
+                <p><strong>Password:</strong> demo123</p>
+                <p><strong>Company Code:</strong> Any code (e.g., "acme", "demo")</p>
+                <p><strong>Note:</strong> This is a demo environment. In production, this would integrate with your authentication provider.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Application -->
+    <div id="app-screen" class="hidden">
+        <header class="header">
+            <div>
+                <h1 class="logo">ProcureBot</h1>
+                <p class="subtitle">AI-Powered Procurement Assistant</p>
+            </div>
+            <div class="user-info">
+                <span class="user-email" id="user-email">user@example.com</span>
+                <button class="sign-out" onclick="signOut()">Sign Out</button>
+            </div>
+        </header>
+        
+        <main class="main-container">
+            <div class="chat-container">
+                <div id="messages" class="messages">
+                    <div class="message system">
+                        Welcome to ProcureBot! How can I help you with your procurement needs today?
+                    </div>
+                </div>
+                
+                <div class="input-container">
+                    <input type="text" id="message-input" placeholder="Type your message..." onkeypress="handleInputKeypress(event)">
+                    <button id="send-button" onclick="sendMessage()" class="send-button">Send</button>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>Suppliers</h3>
+                    <div id="suppliers-list">
+                        <div class="supplier-item">
+                            <span>Lowe's Pro</span>
+                            <div style="display: flex; align-items: center;">
+                                <div class="status-indicator status-connected"></div>
+                                <span style="font-size: 0.75rem; color: #6b7280;">Connected</span>
+                            </div>
+                        </div>
+                        <div class="supplier-item">
+                            <span>Grainger</span>
+                            <div style="display: flex; align-items: center;">
+                                <div class="status-indicator status-connected"></div>
+                                <span style="font-size: 0.75rem; color: #6b7280;">Connected</span>
+                            </div>
+                        </div>
+                        <div class="supplier-item">
+                            <span>HD Supply</span>
+                            <div style="display: flex; align-items: center;">
+                                <div class="status-indicator status-connected"></div>
+                                <span style="font-size: 0.75rem; color: #6b7280;">Connected</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #e5e7eb;">
+                        <div style="font-size: 0.75rem; color: #6b7280;">
+                            WebSocket: <span id="ws-status" style="color: #10b981;">✅ Connected</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar-card">
+                    <h3>Session Info</h3>
+                    <div style="font-size: 0.875rem; color: #4b5563; line-height: 1.25rem;">
+                        <div><strong>User:</strong> <span id="session-user">user@example.com</span></div>
+                        <div><strong>Tenant:</strong> <span id="session-tenant">tenant-demo</span></div>
+                        <div><strong>API URL:</strong> http://localhost:8000</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Global variables
+        let ws = null;
+        let userSession = null;
+        let isAuthenticated = false;
+        
+        // WebSocket connection
+        function connectWebSocket() {
+            if (!userSession) return;
+            
+            const wsUrl = `ws://localhost:8000/api/v1/conversations/ws?user_id=${userSession.userId}&tenant_id=${userSession.tenantId}`;
+            ws = new WebSocket(wsUrl);
+            
+            ws.onopen = function(event) {
+                console.log('WebSocket connected');
+                document.getElementById('ws-status').innerHTML = '✅ Connected';
+                document.getElementById('ws-status').style.color = '#10b981';
+                addMessage('system', 'Connected to ProcureBot. How can I help you today?');
+            };
+            
+            ws.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                handleWebSocketMessage(data);
+            };
+            
+            ws.onclose = function(event) {
+                console.log('WebSocket disconnected');
+                document.getElementById('ws-status').innerHTML = '❌ Disconnected';
+                document.getElementById('ws-status').style.color = '#ef4444';
+            };
+            
+            ws.onerror = function(error) {
+                console.error('WebSocket error:', error);
+            };
+        }
+        
+        // Handle WebSocket messages
+        function handleWebSocketMessage(data) {
+            if (data.type === 'ai_response') {
+                addMessage('ai', data.message);
+            } else if (data.type === 'error') {
+                addMessage('system', 'Error: ' + data.error);
+            } else if (data.type === 'connection_established') {
+                console.log('Connection established:', data);
+            }
+        }
+        
+        // Add message to chat
+        function addMessage(type, content) {
+            const messagesContainer = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = content;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        // Send message
+        function sendMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            
+            if (!message || !ws || ws.readyState !== WebSocket.OPEN) {
+                return;
+            }
+            
+            // Add user message to chat
+            addMessage('user', message);
+            
+            // Send to WebSocket
+            ws.send(JSON.stringify({
+                content: message,
+                timestamp: new Date().toISOString()
+            }));
+            
+            // Clear input
+            input.value = '';
+            
+            // Add loading indicator
+            addMessage('system', 'AI is thinking...');
+        }
+        
+        // Handle Enter key in input
+        function handleInputKeypress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        // Authentication
+        function handleAuth(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const companyCode = document.getElementById('companyCode').value;
+            
+            // Demo authentication
+            if (password === 'demo123' && companyCode) {
+                userSession = {
+                    email: email,
+                    userId: `user-${Date.now()}`,
+                    tenantId: `tenant-${companyCode.toLowerCase()}`
+                };
+                
+                // Store session in localStorage
+                localStorage.setItem('procurebot_session', JSON.stringify(userSession));
+                
+                showMainApp();
+            } else {
+                alert('Invalid credentials. Use password: demo123');
+            }
+        }
+        
+        // Show main application
+        function showMainApp() {
+            isAuthenticated = true;
+            
+            // Update UI
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('app-screen').classList.remove('hidden');
+            document.getElementById('user-email').textContent = userSession.email;
+            document.getElementById('session-user').textContent = userSession.email;
+            document.getElementById('session-tenant').textContent = userSession.tenantId;
+            
+            // Connect WebSocket
+            connectWebSocket();
+        }
+        
+        // Sign out
+        function signOut() {
+            localStorage.removeItem('procurebot_session');
+            userSession = null;
+            isAuthenticated = false;
+            
+            // Close WebSocket
+            if (ws) {
+                ws.close();
+            }
+            
+            // Show auth screen
+            document.getElementById('app-screen').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+            
+            // Clear messages
+            const messagesContainer = document.getElementById('messages');
+            messagesContainer.innerHTML = '<div class="message system">Welcome to ProcureBot! How can I help you with your procurement needs today?</div>';
+        }
+        
+        // Initialize app
+        function initApp() {
+            // Check for existing session
+            const session = localStorage.getItem('procurebot_session');
+            if (session) {
+                try {
+                    userSession = JSON.parse(session);
+                    showMainApp();
+                } catch (error) {
+                    console.error('Invalid session data:', error);
+                    localStorage.removeItem('procurebot_session');
+                }
+            }
+            
+            // Set up auth form
+            document.getElementById('auth-form').addEventListener('submit', handleAuth);
+        }
+        
+        // Start app when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

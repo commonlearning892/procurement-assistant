@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  coordination-service:
+    build: .
+    ports:
+      - "3001:3001"  # REST API
+      - "8080:8080"  # WebSocket
+    environment:
+      - NODE_ENV=production
+      - LOG_LEVEL=info
+      - CORS_ORIGIN=*
+    volumes:
+      - ./logs:/app/logs
+      - ./config:/app/config
+    restart: unless-stopped
+    networks:
+      - coordination-network
+
+  # Optional: Add monitoring with Prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - coordination-network
+    profiles:
+      - monitoring
+
+  # Optional: Add logging with ELK stack
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.0
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+    networks:
+      - coordination-network
+    profiles:
+      - logging
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.10.0
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+    networks:
+      - coordination-network
+    profiles:
+      - logging
+
+networks:
+  coordination-network:
+    driver: bridge
+
+volumes:
+  coordination-logs:

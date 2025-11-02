@@ -1,0 +1,1 @@
+{"name": "procurebot-frontend", "description": "ProcureBot Frontend - Next.js conversational AI procurement platform", "healthcheckPath": "/", "build": {"builder": "NIXPACKS"}, "environments": {"production": {"build": {"command": "npm run build", "publish": ".next"}}}}}

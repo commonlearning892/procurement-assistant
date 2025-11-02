@@ -1,0 +1,62 @@
+{
+  "test_run": "2025-10-30T23:53:16.532695",
+  "application_url": "https://f6ovxt2jh5o0.space.minimax.io",
+  "summary": {
+    "total": 7,
+    "passed": 4,
+    "failed": 1,
+    "skipped": 2,
+    "success_rate": "57.1%"
+  },
+  "detailed_results": [
+    {
+      "timestamp": "2025-10-30T23:52:28.046797",
+      "test_name": "Page Load",
+      "status": "PASS",
+      "details": "All required form elements loaded",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-30T23:52:32.202443",
+      "test_name": "Authentication",
+      "status": "PASS",
+      "details": "Login successful",
+      "screenshot": "test_screenshots/auth_success_1761839552.png"
+    },
+    {
+      "timestamp": "2025-10-30T23:52:34.206827",
+      "test_name": "WebSocket Connection",
+      "status": "SKIP",
+      "details": "No WebSocket status indicators found",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-30T23:53:04.215271",
+      "test_name": "Chat Interface",
+      "status": "FAIL",
+      "details": "Error in chat test: ElementHandle.fill: Timeout 30000ms exceeded.\nCall log:\n    - fill(\"I need 5 commercial toilets for Building A\")\n  - attempting fill action\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-30T23:53:07.241261",
+      "test_name": "UI Responsiveness",
+      "status": "PASS",
+      "details": "Responsive across 3 viewports",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-30T23:53:12.373594",
+      "test_name": "Error Handling",
+      "status": "PASS",
+      "details": "Error handling working properly",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-30T23:53:16.495083",
+      "test_name": "Session Management",
+      "status": "SKIP",
+      "details": "No session data detected",
+      "screenshot": null
+    }
+  ]
+}

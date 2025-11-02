@@ -1,0 +1,317 @@
+# Master Prompt for PropertyPro Development with Minimax M2
+
+## Core Mission Statement
+
+Build PropertyPro: A conversational AI procurement platform that transforms property management operations through intelligent automation while maintaining legal compliance via a user agency model inspired by Perplexity's Comet browser.
+
+## Fundamental Architectural Paradigms
+
+### 1. User Agency Model (Legal Foundation)
+**CRITICAL**: All automation operates under user agency where PropertyPro acts as the user's authorized agent, not an independent service provider.
+
+**Legal Requirements (NON-NEGOTIABLE)**:
+- ZERO supplier credentials stored anywhere in the system
+- ALL automation must be visible to the user in real-time
+- Users must authenticate locally to supplier websites through client agent
+- Users can instantly stop any automation with one click
+- All actions use user's IP address and authenticated sessions
+- Complete audit trails for legal compliance
+
+### 2. Comet Browser-Inspired Excellence
+**UX Philosophy**: Every interaction should feel as magical and natural as Perplexity's Comet browser but specialized for B2B procurement workflows.
+
+**Design Principles**:
+- Conversation over navigation - replace complex forms with natural dialogue
+- Context awareness - remember everything relevant across interactions
+- Proactive intelligence - anticipate needs and suggest optimizations
+- Information density - maximum value per screen with clean presentation
+- Instant feedback - every action feels immediate and responsive
+
+### 3. Business Impact First
+**Success Metrics (Required Outcomes)**:
+- 50%+ cost savings through automated negotiations and price comparison
+- 75% reduction in procurement process time from request to delivery
+- 95%+ customer satisfaction with Net Promoter Score >70
+- 99.9% system uptime with graceful degradation
+- Path to $1M+ ARR within 24 months for Series A readiness
+
+## Technical Architecture Stack
+
+### Backend Infrastructure
+- **FastAPI** with async support for real-time performance
+- **PostgreSQL** with row-level security for multi-tenant isolation
+- **Redis** for conversation context and caching
+- **WebSocket** for real-time client agent communication
+- **OpenAI GPT-4** + **Claude 3.5 Sonnet** for conversational AI
+- **SendGrid** + **Twilio** for supplier communication automation
+
+### Frontend & Client
+- **Next.js 14** with React for conversational web interface
+- **Electron** desktop agent for transparent browser automation
+- **Playwright** for supplier website automation with user visibility
+- **Tailwind CSS** for Comet-inspired design system
+- **Progressive Web App** with voice input capabilities
+
+### Infrastructure & Security
+- **AWS EKS** for container orchestration with auto-scaling
+- **RDS PostgreSQL** with encryption at rest and in transit
+- **CloudFront** CDN with SSL termination
+- **SOC 2 Type II** compliance framework
+- **GDPR/CCPA** data protection implementation
+
+## Core Feature Implementation Requirements
+
+### 1. Conversational AI Interface
+```typescript
+// Natural language processing pipeline
+interface ConversationalEngine {
+  processUserMessage(message: string, context: UserContext): Promise<{
+    intent: ProcurementIntent;
+    entities: ExtractedEntities;
+    response: string;
+    actions: AutomationAction[];
+    suggestions: ProactiveSuggestion[];
+  }>;
+  
+  maintainConversationContext(userId: string): ConversationMemory;
+  generateProactiveInsights(userContext: UserContext): Insight[];
+}
+
+// Required intents to support
+enum ProcurementIntent {
+  PRODUCT_SEARCH = "search_products",
+  PRICE_COMPARISON = "compare_prices", 
+  NEGOTIATE_PRICE = "negotiate_pricing",
+  ORDER_TRACKING = "track_orders",
+  EMERGENCY_PROCUREMENT = "emergency_order",
+  SUPPLIER_COMMUNICATION = "contact_supplier"
+}
+```
+
+### 2. Client Agent Architecture (User Agency Model)
+```javascript
+// Electron application requirements
+class PropertyProAgent {
+  // CRITICAL: Never store supplier credentials
+  async executeAutomation(task: AutomationTask): Promise<{
+    success: boolean;
+    results: any;
+    userVisible: true; // ALWAYS true
+    sessionOwned: boolean; // User must own supplier session
+  }>;
+  
+  // User must be able to stop instantly
+  async emergencyStop(): Promise<void>;
+  
+  // All automation must be transparent
+  async showAutomationWindow(supplier: string): Promise<BrowserWindow>;
+  
+  // Session validation without credentials
+  async validateUserSession(supplier: string): Promise<{
+    isValid: boolean;
+    userLoggedIn: boolean;
+    requiresReauth: boolean;
+  }>;
+}
+```
+
+### 3. Supplier Integration Framework
+```python
+# Multi-supplier automation with legal compliance
+class SupplierAutomationEngine:
+    def __init__(self):
+        # Supported suppliers with configurations
+        self.suppliers = {
+            'lowes.com': LowesProIntegration(),
+            'grainger.com': GraingerIntegration(), 
+            'hdsupply.com': HDSupplyIntegration(),
+            'ferguson.com': FergusonIntegration()
+        }
+    
+    async def search_products(
+        self,
+        query: str,
+        quantity: int,
+        user_id: str,
+        urgency: str = 'standard'
+    ) -> List[SearchResult]:
+        # CRITICAL: Only use user's authenticated sessions
+        # CRITICAL: All automation must be user-visible
+        # CRITICAL: Respect robots.txt and rate limits
+        pass
+        
+    async def negotiate_pricing(
+        self,
+        item: Product,
+        target_price: float,
+        supplier: str
+    ) -> NegotiationResult:
+        # AI-powered email/SMS negotiations
+        # Personalized based on supplier relationship
+        # Track success rates for optimization
+        pass
+```
+
+### 4. Database Schema (Zero Credentials)
+```sql
+-- CRITICAL: NO supplier credentials table
+-- Users authenticate locally through client agent
+
+-- Agent sessions without credentials
+CREATE TABLE agent_sessions (
+    id UUID PRIMARY KEY,
+    user_id UUID NOT NULL,
+    supplier_domain VARCHAR(255) NOT NULL,
+    session_status VARCHAR(50) DEFAULT 'unknown',
+    last_login_check TIMESTAMP,
+    -- NO credentials stored here
+    session_health_score FLOAT DEFAULT 1.0,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Comprehensive audit trail
+CREATE TABLE audit_logs (
+    id UUID PRIMARY KEY,
+    user_id UUID,
+    action_type VARCHAR(100) NOT NULL,
+    supplier_domain VARCHAR(255),
+    action_visible_to_user BOOLEAN DEFAULT true, -- ALWAYS true
+    user_ip_address INET,
+    user_session_owned BOOLEAN DEFAULT true, -- ALWAYS true
+    success BOOLEAN,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+```
+
+## Business Logic Implementation
+
+### 1. Cost Savings Engine
+```python
+class CostSavingsEngine:
+    async def optimize_procurement(
+        self,
+        request: ProcurementRequest
+    ) -> OptimizationResult:
+        # Multi-supplier price comparison
+        # Bulk order analysis
+        # Seasonal pricing optimization
+        # Supplier relationship leveraging
+        # Payment terms negotiation
+        
+        return OptimizationResult(
+            baseline_cost=baseline,
+            optimized_cost=optimized,
+            savings_amount=savings,
+            savings_percentage=percentage,
+            optimization_strategies=strategies
+        )
+```
+
+### 2. Supplier Relationship Management
+```python
+class SupplierRelationshipManager:
+    async def manage_supplier_communication(
+        self,
+        supplier_id: str,
+        communication_type: CommunicationType
+    ) -> CommunicationResult:
+        # AI-generated personalized emails
+        # SMS for urgent matters
+        # Relationship health tracking
+        # Negotiation success optimization
+        # Response processing and follow-up
+        pass
+```
+
+## Development Phases & Success Criteria
+
+### Phase 1: MVP (Weeks 1-8)
+**Success Criteria**:
+- Conversational interface with natural language processing
+- Single supplier automation (Lowe's Pro)
+- Basic order tracking and cost comparison
+- Client agent with transparent automation
+- 10 paying customers with measurable cost savings
+
+### Phase 2: Market Expansion (Weeks 9-16)  
+**Success Criteria**:
+- Multi-supplier platform (3+ suppliers)
+- Automated supplier negotiations via email/SMS
+- Advanced analytics and cost optimization
+- Mobile Progressive Web App
+- 50 customers, $8K MRR
+
+### Phase 3: Enterprise Scale (Weeks 17-24)
+**Success Criteria**:
+- Enterprise security (SOC 2 Type II)
+- Property management system integrations
+- Advanced AI with predictive analytics
+- 200+ customers, $25K+ MRR
+- Series A fundraising readiness
+
+## Quality Assurance Requirements
+
+### Performance Benchmarks
+- Conversational response time: <200ms
+- Multi-supplier search completion: <30 seconds
+- System uptime: 99.9% with auto-recovery
+- Mobile load time: <3 seconds on 3G
+- WebSocket connection stability: <1% failure rate
+
+### Security Validation
+- Zero supplier credentials stored (automated validation)
+- All automation user-visible (compliance monitoring)
+- Complete audit trails (legal requirement)
+- Data encryption at rest and in transit
+- Regular penetration testing
+
+### User Experience Validation
+- Net Promoter Score: >70
+- Task completion rate: >95%
+- User adoption of voice interface: >60%
+- Customer cost savings: >30% average
+- Procurement time reduction: >70%
+
+## Critical Success Patterns
+
+### 1. Legal Compliance Pattern
+```typescript
+// Every automation action must follow this pattern
+class AutomationAction {
+  constructor(
+    public userVisible: true, // ALWAYS true
+    public userSessionOwned: boolean, // Must validate
+    public userCanStop: true, // ALWAYS true
+    public auditTrail: AuditRecord // Complete logging
+  ) {}
+}
+```
+
+### 2. Conversational Excellence Pattern  
+```typescript
+// Every user interaction should be conversational
+interface ConversationalInterface {
+  processNaturalLanguage(input: string): ConversationResponse;
+  maintainContext(sessionId: string): ConversationMemory;
+  generateProactiveSuggestions(context: UserContext): Suggestion[];
+  executeActionsSeamlessly(actions: Action[]): Promise<Result[]>;
+}
+```
+
+### 3. Business Value Pattern
+```python
+# Every feature must demonstrate measurable business value
+class BusinessValueTracker:
+    def measure_cost_savings(self) -> SavingsMetrics
+    def measure_time_savings(self) -> EfficiencyMetrics  
+    def measure_user_satisfaction(self) -> SatisfactionMetrics
+    def measure_roi(self) -> ROIMetrics
+```
+
+## Final Implementation Notes
+
+**For Minimax M2**: This master prompt provides the complete foundation for building PropertyPro. Follow these architectural paradigms precisely, especially the user agency model and zero credential storage requirements. Focus on conversational excellence inspired by Comet browser while solving real B2B procurement problems.
+
+**Success Validation**: Build incrementally and validate each phase against the success criteria. The user agency model is your legal differentiator - never compromise on transparency, user control, or credential storage restrictions.
+
+**Market Positioning**: This platform transforms property management from a manual, time-intensive process into an intelligent, automated system while maintaining legal compliance that competitors cannot achieve.

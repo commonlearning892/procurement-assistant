@@ -1,0 +1,271 @@
+{
+  "test_run": "2025-10-31T04:49:41.392906",
+  "application_url": "https://3sltri12s4mt.space.minimax.io",
+  "functionality_assessment": {
+    "core_features_working": 1,
+    "total_core_features": 5,
+    "functionality_percentage": "20.0%",
+    "system_status": "\ud83d\udd34 NEEDS WORK (<50%)"
+  },
+  "summary": {
+    "total": 36,
+    "passed": 2,
+    "failed": 6,
+    "skipped": 28,
+    "success_rate": "5.6%"
+  },
+  "detailed_results": [
+    {
+      "timestamp": "2025-10-31T04:46:51.294600",
+      "test_name": "Page Load & Auth Fields",
+      "status": "PASS",
+      "details": "Form fields loaded. Pre-filled: email='test@example.com', password='demo123', company='acme'",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:46:57.340198",
+      "test_name": "Enhanced Authentication",
+      "status": "FAIL",
+      "details": "Authentication failed - still on auth screen",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:46:59.370667",
+      "test_name": "Chat Interface Visibility",
+      "status": "FAIL",
+      "details": "Cannot interact with chat input: 'ElementHandle' object has no attribute 'clear'",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:47:31.896593",
+      "test_name": "Send Button Functionality",
+      "status": "FAIL",
+      "details": "Error testing send button: ElementHandle.click: Timeout 30000ms exceeded.\nCall log:\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 100ms\n    58 \u00d7 waiting for element to be visible, enabled and stable\n       - element is not enabled\n     - retrying click action\n       - waiting 500ms\n",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:47:38.906760",
+      "test_name": "AI Response Received",
+      "status": "FAIL",
+      "details": "Error checking AI response: ElementHandle.get_attribute() takes 2 positional arguments but 3 were given",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:47:40.917523",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:47:43.927360",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:47:46.939243",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:47:49.951231",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:47:52.962364",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:47:55.977033",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:47:58.987947",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:02.000134",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:05.012175",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:08.024121",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:11.035421",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:14.047300",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:17.061782",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:20.074547",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:23.087397",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:26.101080",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:29.116540",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:32.139774",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:35.155161",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:38.168963",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:41.182973",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:44.199983",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:47.215701",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:50.232513",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:53.252501",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:56.270002",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:48:59.286332",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:49:02.308175",
+      "test_name": "WebSocket Status Display",
+      "status": "SKIP",
+      "details": "WebSocket still connecting: \u23f3 Connecting",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:49:05.327861",
+      "test_name": "WebSocket Status Display",
+      "status": "PASS",
+      "details": "WebSocket status showing connected: \u274c Disconnected",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:49:07.335436",
+      "test_name": "Supplier Status Indicators",
+      "status": "FAIL",
+      "details": "Error checking supplier status: ElementHandle.get_attribute() takes 2 positional arguments but 3 were given",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:49:39.347761",
+      "test_name": "Multiple Messages Conversation",
+      "status": "FAIL",
+      "details": "Error in multi-message test: ElementHandle.fill: Timeout 30000ms exceeded.\nCall log:\n    - fill(\"What's the price range?\")\n  - attempting fill action\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not enabled\n    - retrying fill action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and editable\n      - element is not enabled\n    - retrying fill action\n      - waiting 100ms\n    60 \u00d7 waiting for element to be visible, enabled and editable\n       - element is not enabled\n     - retrying fill action\n       - waiting 500ms\n",
+      "screenshot": null
+    }
+  ]
+}

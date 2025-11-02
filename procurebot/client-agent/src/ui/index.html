@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>ProcureBot Agent</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 16px; }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 12px; }
+    .ok { background: #e6ffed; color: #067d3f; border: 1px solid #a7f3d0; }
+    .bad { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .row { display: flex; gap: 12px; align-items: center; }
+    .extensions { max-height: 200px; overflow: auto; border: 1px solid #eee; padding: 8px; border-radius: 8px; }
+    button { padding: 8px 12px; border-radius: 8px; border: 1px solid #ddd; background: #f8f8f8; cursor: pointer; }
+    button:hover { background: #f1f5f9; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>ProcureBot Agent</h1>
+  <div class="row">
+    <div>Backend:</div>
+    <div id="backend" class="badge bad">Disconnected</div>
+  </div>
+  <div class="row" style="margin-top:8px;">
+    <div>Browser:</div>
+    <div id="browser" class="badge bad">Not ready</div>
+  </div>
+
+  <h2 style="margin-top:24px;">Extensions</h2>
+  <div class="row" style="margin-bottom:8px;">
+    <button id="refresh-ext">Refresh</button>
+    <button id="screenshot">Take Screenshot</button>
+  </div>
+  <div id="ext-list" class="extensions">No extensions detected.</div>
+
+  <script>
+    async function refreshStatus() {
+      try {
+        const status = await window.agent.getAgentStatus()
+        document.getElementById('backend').textContent = status.connected ? 'Connected' : 'Disconnected'
+        document.getElementById('backend').className = 'badge ' + (status.connected ? 'ok' : 'bad')
+        document.getElementById('browser').textContent = status.browser_ready ? 'Ready' : 'Not ready'
+        document.getElementById('browser').className = 'badge ' + (status.browser_ready ? 'ok' : 'bad')
+      } catch {}
+    }
+
+    async function refreshExtensions() {
+      try {
+        const extensions = await window.agent.getExtensions()
+        const el = document.getElementById('ext-list')
+        if (!extensions || !extensions.length) {
+          el.textContent = 'No extensions detected.'
+          return
+        }
+        el.innerHTML = extensions.map(e => `<div><strong>${e.name || e.id}</strong> <code>${e.version||''}</code><div style="color:#6b7280;">${e.path}</div></div>`).join('')
+      } catch (e) {
+        document.getElementById('ext-list').textContent = 'Failed to list extensions.'
+      }
+    }
+
+    document.getElementById('refresh-ext').addEventListener('click', refreshExtensions)
+    document.getElementById('screenshot').addEventListener('click', async () => {
+      try {
+        const fp = await window.agent.takeScreenshot('agent-screenshot.png')
+        alert('Saved: ' + fp)
+      } catch (e) { alert('Screenshot failed') }
+    })
+
+    setInterval(refreshStatus, 3000)
+    refreshStatus()
+    refreshExtensions()
+  </script>
+</body>
+</html>

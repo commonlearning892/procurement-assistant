@@ -1,0 +1,12 @@
+{
+  "name": "coordination-service",
+  "version": "1.0.0",
+  "description": "A comprehensive coordination service that bridges Playwright browser automation with the frontend interface and browser extension. This service manages browser instances, monitors navigation, injects automation scripts, and provides real-time communication via WebSocket.",
+  "main": "test-coordination.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,86 @@
+{
+  "test_run": "2025-10-31T04:53:47.735684",
+  "application_url": "https://pzk9mo9gdxiu.space.minimax.io",
+  "final_assessment": {
+    "functionality_percentage": "25.0%",
+    "working_core_features": 2,
+    "total_core_features": 8,
+    "system_status": "\ud83d\udd34 NEEDS MAJOR FIXES (<70%)",
+    "status_color": "FAILURE"
+  },
+  "core_features": {
+    "Complete Page Load": true,
+    "Production Authentication": false,
+    "Production Chat Interface": false,
+    "Production Send Functionality": false,
+    "Production AI Responses": false,
+    "Production Status Indicators": true,
+    "Production Multi Conversation": false,
+    "Production Sign Out": false
+  },
+  "summary": {
+    "total": 8,
+    "passed": 2,
+    "failed": 6,
+    "skipped": 0,
+    "success_rate": "25.0%"
+  },
+  "detailed_results": [
+    {
+      "timestamp": "2025-10-31T04:53:07.870871",
+      "test_name": "Complete Page Load",
+      "status": "PASS",
+      "details": "Pre-filled: email='test@example.com', password='demo123', company='acme'",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:53:13.913008",
+      "test_name": "Production Authentication",
+      "status": "FAIL",
+      "details": "Authentication failed - still on auth screen",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:53:15.928445",
+      "test_name": "Production Chat Interface",
+      "status": "FAIL",
+      "details": "Error: 'ElementHandle' object has no attribute 'clear'",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:53:21.494650",
+      "test_name": "Production Send Functionality",
+      "status": "FAIL",
+      "details": "Error: ElementHandle.get_attribute() takes 2 positional arguments but 3 were given",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:53:28.504101",
+      "test_name": "Production AI Responses",
+      "status": "FAIL",
+      "details": "Error: ElementHandle.get_attribute() takes 2 positional arguments but 3 were given",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:53:30.560570",
+      "test_name": "Production Status Indicators",
+      "status": "PASS",
+      "details": "All status indicators working. WebSocket: \u2705 Connected, Suppliers: 3, Session: JSHandle@<span id=\"session-mode\">Demo Mode</span>",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:53:41.677049",
+      "test_name": "Production Multi Conversation",
+      "status": "FAIL",
+      "details": "Error: ElementHandle.get_attribute() takes 2 positional arguments but 3 were given",
+      "screenshot": null
+    },
+    {
+      "timestamp": "2025-10-31T04:53:45.705332",
+      "test_name": "Production Sign Out",
+      "status": "FAIL",
+      "details": "Did not return to auth screen",
+      "screenshot": null
+    }
+  ]
+}

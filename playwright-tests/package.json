@@ -1,0 +1,177 @@
+{
+  "name": "comet-procurement-e2e-tests",
+  "version": "1.0.0",
+  "description": "Comprehensive E2E test suite for Comet procurement application validating 15 Browser requirements",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:smoke": "npx playwright test --grep \"smoke\"",
+    "test:compliance": "npx playwright test --grep \"User Agency|Policy|Security|Audit\"",
+    "test:performance": "npx playwright test --grep \"Performance\"",
+    "test:security": "npx playwright test --grep \"Security\"",
+    "test:integration": "npx playwright test --grep \"Integration\"",
+    "test:user-agency": "npx playwright test --grep \"User Agency\"",
+    "test:policy": "npx playwright test --grep \"Policy\"",
+    "test:audit": "npx playwright test --grep \"Audit\"",
+    "test:user-experience": "npx playwright test --grep \"User Experience\"",
+    "test:headless": "npx playwright test --headed=false",
+    "test:headed": "npx playwright test --headed=true",
+    "test:debug": "npx playwright test --debug",
+    "test:report": "npx playwright show-report",
+    "test:install": "npx playwright install",
+    "test:install:deps": "npx playwright install-deps",
+    "test:codegen": "npx playwright codegen http://localhost:5173",
+    "test:update-snapshots": "npx playwright test --update-snapshots",
+    "test:ci": "npm run test:install && npx playwright test --reporter=line",
+    "test:all": "./run-tests.sh --all",
+    "test:quick": "./run-tests.sh --smoke",
+    "lint": "eslint . --ext .ts,.js",
+    "lint:fix": "eslint . --ext .ts,.js --fix",
+    "format": "prettier --write \"**/*.{ts,js,json,md}\"",
+    "clean": "rm -rf test-results reports screenshots node_modules",
+    "setup": "npm install && npm run test:install",
+    "validate": "npm run lint && npm run test:smoke",
+    "precommit": "npm run validate"
+  },
+  "keywords": [
+    "playwright",
+    "e2e",
+    "testing",
+    "comet",
+    "procurement",
+    "automation",
+    "bdd",
+    "browser-testing",
+    "end-to-end",
+    "test-automation"
+  ],
+  "author": "Comet Procurement Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@types/node": "^20.10.0",
+    "eslint": "^8.55.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-playwright": "^0.15.3",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/company/comet-procurement.git"
+  },
+  "bugs": {
+    "url": "https://github.com/company/comet-procurement/issues"
+  },
+  "homepage": "https://github.com/company/comet-procurement#readme",
+  "directories": {
+    "test": "specs"
+  },
+  "files": [
+    "specs/",
+    "pages/",
+    "utils/",
+    "fixtures/",
+    "playwright.config.ts",
+    "run-tests.sh",
+    "README.md"
+  ],
+  "playwright": {
+    "testDir": "specs",
+    "timeout": 30000,
+    "expect": {
+      "timeout": 5000
+    },
+    "fullyParallel": true,
+    "forbidOnly": false,
+    "retries": 0,
+    "workers": 3,
+    "reporter": [
+      ["html", { "outputFolder": "./reports/html-report" }],
+      ["json", { "outputFile": "./reports/results.json" }],
+      ["junit", { "outputFile": "./reports/junit.xml" }]
+    ],
+    "use": {
+      "baseURL": "http://localhost:5173",
+      "trace": "on-first-retry",
+      "screenshot": "only-on-failure",
+      "video": "retain-on-failure"
+    },
+    "projects": [
+      {
+        "name": "chromium",
+        "use": { "browserName": "chromium" }
+      },
+      {
+        "name": "firefox",
+        "use": { "browserName": "firefox" }
+      },
+      {
+        "name": "webkit",
+        "use": { "browserName": "webkit" }
+      }
+    ],
+    "webServer": {
+      "command": "cd /workspace/comet-procurement/comet-procurement-ui && npm run dev",
+      "url": "http://localhost:5173",
+      "reuseExistingServer": true,
+      "timeout": 120000
+    }
+  },
+  "eslintConfig": {
+    "env": {
+      "node": true,
+      "browser": true,
+      "es2022": true
+    },
+    "extends": [
+      "eslint:recommended",
+      "plugin:playwright/recommended",
+      "prettier"
+    ],
+    "parserOptions": {
+      "ecmaVersion": 2022,
+      "sourceType": "module"
+    },
+    "rules": {
+      "no-console": "warn",
+      "no-unused-vars": "error",
+      "prefer-const": "error"
+    },
+    "ignorePatterns": ["node_modules/", "dist/", "reports/", "test-results/"]
+  },
+  "prettier": {
+    "semi": true,
+    "trailingComma": "es5",
+    "singleQuote": true,
+    "printWidth": 80,
+    "tabWidth": 2
+  },
+  "lint-staged": {
+    "*.{ts,js}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md}": [
+      "prettier --write"
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  }
+}

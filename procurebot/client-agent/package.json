@@ -1,0 +1,34 @@
+{
+  "name": "procurebot-client-agent",
+  "version": "0.1.0",
+  "description": "Electron desktop agent with Playwright browser automation for zero-credential procurement",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "ELECTRON_ENABLE_LOGGING=1 electron . --inspect",
+    "test": "jest",
+    "build": "electron-builder"
+  },
+  "keywords": [
+    "procurement",
+    "automation",
+    "electron",
+    "playwright"
+  ],
+  "author": "ProcureBot Team",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "latest",
+    "playwright": "latest",
+    "ws": "latest",
+    "uuid": "latest"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "electron-builder": "latest",
+    "jest": "latest"
+  },
+  "directories": {
+    "test": "tests"
+  }
+}
